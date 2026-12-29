@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalkulator Trading XAUUSD & Forex — Valetax Style</title>
+  <style>
+    :root {
+      --bg: #070b10;
+      --card: rgba(15, 22, 32, 0.88);
+      --card-2: rgba(21, 30, 44, 0.92);
+      --text: #f3f6fa;
+      --muted: #9aa7b8;
+      --gold: #eab308;
+      --gold-soft: rgba(234, 179, 8, 0.16);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --border: rgba(234, 179, 8, 0.2);
+      --border-subtle: rgba(148, 163, 184, 0.18);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--text);
+      line-height: 1.5;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(234, 179, 8, 0.18), transparent 38%),
+        radial-gradient(circle at 85% 20%, rgba(16, 185, 129, 0.16), transparent 40%),
+        radial-gradient(circle at 50% 95%, rgba(234, 179, 8, 0.10), transparent 45%),
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: auto, auto, auto, 44px 44px, 44px 44px;
+      background-attachment: fixed;
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+    .ad-slot {
+      border: 1px dashed rgba(234, 179, 8, 0.35);
+      background: rgba(15, 22, 32, 0.65);
+      backdrop-filter: blur(8px);
+      color: var(--muted);
+      text-align: center;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    h1 { margin: 4px 0 0; font-size: 26px; letter-spacing: -0.02em; }
+    .badge {
+      display: inline-block;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tab {
+      background: var(--card);
+      backdrop-filter: blur(8px);
+      color: var(--muted);
+      border: 1px solid var(--border-subtle);
+      padding: 10px 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .tab:hover {
+      border-color: rgba(234, 179, 8, 0.5);
+      color: var(--text);
+    }
+    .tab.active {
+      background: linear-gradient(135deg, #facc15, #eab308);
+      color: #111827;
+      border-color: #facc15;
+      box-shadow: 0 4px 16px rgba(234, 179, 8, 0.25);
+    }
+    .panel {
+      display: none;
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    .panel.active { display: block; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    input, select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+    }
+    input:focus, select:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px var(--gold-soft);
+    }
+    .result-box {
+      margin-top: 18px;
+      background: linear-gradient(135deg, rgba(234, 179, 8, 0.08), rgba(16, 185, 129, 0.08));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+    }
+    .metric-label { font-size: 12px; color: var(--muted); }
+    .metric-val { font-size: 22px; font-weight: 800; color: var(--gold); margin-top: 2px; }
+    .cta-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 20px;
+    }
+    .cta-card {
+      background: linear-gradient(135deg, rgba(15, 22, 32, 0.92), rgba(20, 32, 40, 0.92));
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+    }
+    .cta-card h3 { margin: 0 0 6px; font-size: 18px; color: #fde047; }
+    .cta-card p { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .btn-aff {
+      background: linear-gradient(135deg, #facc15, #eab308);
+      color: #111827;
+      box-shadow: 0 4px 16px rgba(234, 179, 8, 0.28);
+    }
+    .btn-aff:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(234, 179, 8, 0.4);
+    }
+    footer {
+      margin-top: 24px;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="ad-slot">SLOT IKLAN ATAS (Tempel kode Google AdSense / Banner Sponsor di sini)</div>
+
+    <header>
+      <div>
+        <span class="badge">VALETAX STYLE • XAUUSD & FOREX</span>
+        <h1>Kalkulator Trading Cepat</h1>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="lot">Lot & Risiko</button>
+      <button class="tab" data-tab="rr">Risk / Reward</button>
+      <button class="tab" data-tab="margin">Margin & Leverage</button>
+    </div>
+
+    <!-- TAB 1: LOT & RISIKO -->
+    <section id="lot" class="panel active">
+      <div class="grid">
+        <div>
+          <label for="balance">Modal Akun (USD)</label>
+          <input id="balance" type="number" value="100" min="1" step="10" />
+        </div>
+        <div>
+          <label for="riskPct">Risiko per Trade (%)</label>
+          <input id="riskPct" type="number" value="2" min="0.1" max="50" step="0.5" />
+        </div>
+        <div>
+          <label for="pair">Pair / Instrumen</label>
+          <select id="pair">
+            <option value="gold">XAUUSD (Gold - 100 oz)</option>
+            <option value="fx">EURUSD / GBPUSD (100,000)</option>
+          </select>
+        </div>
+        <div>
+          <label for="slPips">Jarak Stop Loss (Pips / Poin x0.1)</label>
+          <input id="slPips" type="number" value="30" min="1" step="1" />
+        </div>
+      </div>
+      <div class="result-box">
+        <div>
+          <div class="metric-label">Nominal Risiko</div>
+          <div class="metric-val" id="riskUsd">$2.00</div>
+        </div>
+        <div>
+          <div class="metric-label">Estimasi Lot Size</div>
+          <div class="metric-val" id="lotSize">0.07</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: RISK / REWARD -->
+    <section id="rr" class="panel">
+      <div class="grid">
+        <div>
+          <label for="rrRisk">Risiko (USD)</label>
+          <input id="rrRisk" type="number" value="10" min="1" />
+        </div>
+        <div>
+          <label for="rrRatio">Target Rasio (1 : X)</label>
+          <input id="rrRatio" type="number" value="2" min="0.5" step="0.5" />
+        </div>
+        <div>
+          <label for="winRate">Estimasi Win Rate (%)</label>
+          <input id="winRate" type="number" value="50" min="1" max="99" />
+        </div>
+      </div>
+      <div class="result-box">
+        <div>
+          <div class="metric-label">Potensi Profit</div>
+          <div class="metric-val" id="profitUsd">$20.00</div>
+        </div>
+        <div>
+          <div class="metric-label">Ekspektasi / Trade</div>
+          <div class="metric-val" id="expectancy">$5.00</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: MARGIN -->
+    <section id="margin" class="panel">
+      <div class="grid">
+        <div>
+          <label for="mLot">Ukuran Lot</label>
+          <input id="mLot" type="number" value="0.10" min="0.01" step="0.01" />
+        </div>
+        <div>
+          <label for="mPrice">Harga Acuan (XAUUSD / FX)</label>
+          <input id="mPrice" type="number" value="2600" min="0.1" step="1" />
+        </div>
+        <div>
+          <label for="mLev">Leverage (1 : X)</label>
+          <select id="mLev">
+            <option value="100">1:100</option>
+            <option value="200">1:200</option>
+            <option value="500" selected>1:500</option>
+            <option value="1000">1:1000</option>
+          </select>
+        </div>
+      </div>
+      <div class="result-box">
+        <div>
+          <div class="metric-label">Perkiraan Margin</div>
+          <div class="metric-val" id="marginUsd">$52.00</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="cta-grid">
+      <div class="cta-card">
+        <h3>Rekomendasi Broker Valetax</h3>
+        <p>Buka akun melalui tautan partner resmi untuk mulai trading dengan kalkulasi risiko yang lebih terukur.</p>
+        <a class="btn btn-aff" href="https://ma.valetax.com/p/7654220" target="_blank" rel="noopener noreferrer">Daftar di Valetax</a>
+      </div>
+    </div>
+
+    <div class="ad-slot" style="margin-top:20px;">SLOT IKLAN BAWAH</div>
+
+    <footer>
+      Disclaimer: Kalkulator ini hanya alat bantu simulasi/edukasi. Tautan Valetax di atas merupakan tautan afiliasi/partner. Trading forex dan emas memiliki risiko kerugian tinggi; pastikan manajemen risiko sesuai kemampuan.
+    </footer>
+  </div>
+
+  <script>
+    document.querySelectorAll('.tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+    )
+    )
+
+    function calcAll() 
+      const bal = Math.max(0, parseFloat(document.getElementById('balance').value) || 0);
+      const riskPct = Math.max(0, parseFloat(document.getElementById('riskPct').value) || 0);
+      const sl = Math.max(1, parseFloat(document.getElementById('slPips').value) || 1);
+      const pair = document.getElementById('pair').value;
+
+      const riskUsd = bal * (riskPct / 100);
+      const pipValuePerLot = pair === 'gold' ? 10 : 10;
+      const lot = riskUsd / (sl * pipValuePerLot);
+
+      document.getElementById('riskUsd').textContent = '$' + riskUsd.toFixed(2);
+      document.getElementById('lotSize').textContent = Math.max(0.01, lot).toFixed(2);
+
+      const rrRisk = Math.max(0, parseFloat(document.getElementById('rrRisk').value) || 0);
+      const rrRatio = Math.max(0, parseFloat(document.getElementById('rrRatio').value) || 0);
+      const wr = Math.min(100, Math.max(0, parseFloat(document.getElementById('winRate').value) || 0)) / 100;
+      const profit = rrRisk * rrRatio;
+      const exp = (wr * profit) - ((1 - wr) * rrRisk);
+
+      document.getElementById('profitUsd').textContent = '$' + profit.toFixed(2);
+      document.getElementById('expectancy').textContent = (exp >= 0 ? '$' : '-$') + Math.abs(exp).toFixed(2);
+
+      const mLot = Math.max(0, parseFloat(document.getElementById('mLot').value) || 0);
+      const mPrice = Math.max(0, parseFloat(document.getElementById('mPrice').value) || 0);
+      const mLev = Math.max(1, parseFloat(document.getElementById('mLev').value) || 1);
+      const contract = pair === 'gold' ? 100 : 100000;
+      const margin = (mLot * contract * mPrice) / mLev;
+      document.getElementById('marginUsd').textContent = '$' + margin.toFixed(2);
+    }
+
+    ['balance','riskPct','pair','slPips','rrRisk','rrRatio','winRate','mLot','mPrice','mLev'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcAll);
+      document.getElementById(id).addEventListener('change', calcAll);
+    }
+    calcAll();
+  </script>
+</body>
+</html>
